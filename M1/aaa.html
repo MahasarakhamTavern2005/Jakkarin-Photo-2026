@@ -1,0 +1,172 @@
+.promo-imgแพ็กเกจถ่ายภาพโปรไฟล์<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>โปรโมชั่นถ่ายภาพ | Jakkarin Photo</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#f9a602;--ink:#202020;--muted:#707780}
+*{font-family:'Mali',cursive}body{background:#f6f6f6;color:#242424}.navbar{background:#1f1f1f}.navbar-brand{font-size:25px;font-weight:700;color:var(--gold)!important}.nav-link{color:#fff!important}.nav-link:hover{color:var(--gold)!important}
+.hero{min-height:360px;background:linear-gradient(110deg,rgba(0,0,0,.78),rgba(0,0,0,.25)),url('images/aok01.png') center/cover;display:flex;align-items:center;color:#fff;text-align:center}.hero h1{font-size:clamp(34px,6vw,58px);font-weight:700;text-shadow:0 3px 15px #000}.hero p{font-size:clamp(16px,2.5vw,21px)}.hero-tag{display:inline-block;background:var(--gold);color:#171717;border-radius:50px;padding:7px 18px;font-weight:700;margin-bottom:15px}
+.main-wrap{max-width:1160px;margin:-35px auto 0;position:relative;padding:0 15px}.intro,.promo-card,.contact-card{background:#fff;border:0;border-radius:20px;box-shadow:0 8px 28px rgba(0,0,0,.08)}.intro{padding:25px}.search{height:54px;border-radius:40px;padding-left:22px;font-size:17px}.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:25px 0}.filter-btn{border:1px solid #ddd;background:#fff;border-radius:40px;padding:9px 18px}.filter-btn.active,.filter-btn:hover{background:var(--gold);border-color:var(--gold);color:#171717}.promo-card{height:100%;overflow:hidden;transition:.25s;position:relative}.promo-card:hover{transform:translateY(-6px);box-shadow:0 15px 35px rgba(0,0,0,.13)}
+.promo-img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+.promo-body{padding:20px}.promo-type{font-size:13px;color:#8a5b00;background:#fff2d2;border-radius:30px;padding:5px 11px;display:inline-block}.promo-title{font-size:22px;font-weight:700;margin:12px 0 8px}.old-price{color:#929292;text-decoration:line-through;font-size:15px}.promo-price{font-size:30px;font-weight:700;color:#d88b00;line-height:1.25}.price-placeholder{font-size:17px;color:#9a5d00;font-weight:700}.promo-desc{color:#687078;font-size:14px;min-height:48px}.promo-list{padding-left:20px;color:#555;font-size:14px;min-height:70px}.btn-book{display:block;width:100%;background:var(--gold);border:0;border-radius:40px;padding:11px;font-weight:700;color:#171717;text-decoration:none;text-align:center}.btn-book:hover{background:#e39800;color:#111}.ribbon{position:absolute;top:14px;left:14px;background:#dc3545;color:#fff;padding:6px 13px;border-radius:30px;font-size:13px;font-weight:700;z-index:2}.section-title{text-align:center;font-weight:700;margin:35px 0 22px}.contact-card{padding:25px;text-align:center}.contact-card h3{font-weight:700}.contact-card p{color:var(--muted)}footer{background:#1f1f1f;color:#fff;text-align:center;padding:28px;margin-top:65px}
+@media(max-width:576px){.hero{min-height:270px}.promo-img{height:190px}.intro{padding:19px}.promo-title{font-size:20px}}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark"><div class="container">
+<a class="navbar-brand" href="index.html">📷 Jakkarin Photo</a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="เปิดเมนู"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="navMenu"><ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="../index.html">หน้าแรก</a></li><li class="nav-item"><a class="nav-link" href="menu.html">ผลงานถ่ายภาพ</a></li><li class="nav-item"><a class="nav-link active" href="#promotions">โปรโมชั่น</a></li></ul></div>
+</div></nav>
+<section class="hero"><div class="container"><span class="hero-tag">SPECIAL OFFERS</span><h1>โปรโมชั่นถ่ายภาพ</h1><p>เลือกแพ็กเกจที่ใช่ ในราคาที่คุ้มค่า กับ Jakkarin Photo</p></div></section>
+<main class="main-wrap" id="promotions">
+<section class="intro mb-4"><div class="row align-items-center g-3"><div class="col-lg-7"><h2 class="fw-bold mb-2">✨ แพ็กเกจและราคาพิเศษ</h2><p class="text-secondary mb-0">รวมโปรโมชั่นถ่ายภาพแต่ละประเภท ตรวจสอบราคาและรายละเอียดก่อนติดต่อจองคิว</p></div><div class="col-lg-5"><input id="search" class="form-control search" type="search" placeholder="🔍 ค้นหาโปรโมชั่น เช่น รับปริญญา"></div></div></section>
+<div class="filters" id="filters"><button class="filter-btn active" data-filter="all">ทั้งหมด</button><button class="filter-btn" data-filter="profile">โปรไฟล์</button><button class="filter-btn" data-filter="graduation">รับปริญญา</button><button class="filter-btn" data-filter="prewedding">พรีเวดดิ้ง</button><button class="filter-btn" data-filter="wedding">งานแต่ง</button><button class="filter-btn" data-filter="ordination">งานบวช</button><button class="filter-btn" data-filter="other">อื่น ๆ</button></div>
+<h2 class="section-title">เลือกโปรโมชั่นที่สนใจ</h2>
+<div class="row g-4" id="promoList">
+<!-- แก้ไขราคา ชื่อแพ็กเกจ และรายละเอียดได้ในแต่ละการ์ด -->
+<div class="col-md-6 col-lg-4 promo-item" data-category="profile"><article class="promo-card">
+    <span class="ribbon">โปรโมชั่นแนะนำ</span>
+    <img class="promo-img" src="images/A01.jpg" alt="ถ่ายภาพโปรไฟล์">
+    <div class="promo-body">
+        <span class="promo-type">โปรไฟล์ / บุคคล</span>
+        <h3 class="promo-title">แพ็กเกจถ่ายภาพโปรไฟล์</h3>
+        <div class="old-price">ราคาปกติ:550 ต่อ 3 คน</div>
+        <div class="promo-price price-placeholder">ราคาโปรโมชั่น: 450 ต่อ 3 คน</div>
+        <p class="promo-desc mt-2">เหมาะสำหรับภาพโปรไฟล์ส่วนตัว นักเรียน นักศึกษา ใส่พอร์ต</p>
+        <ul class="promo-list">
+            <li>จำนวนภาพ: ไม่จำกัด</li>
+            <li>จำนวนคน: ถ่ายได้ 3 คน</li>
+            <li>ระยะเวลาส่งงาน: 2-3 วัน </li>
+        </ul><a class="btn-book ttps://line.me/ti/p/n0wiF5PuHR" href="https://line.me/ti/p/n0wiF5PuHR">สอบถาม / จองโปรโมชั่น</a>
+    </div>
+</article>
+</div>
+
+<div class="col-md-6 col-lg-4 promo-item" data-category="graduation">
+    <article class="promo-card">
+        <span class="ribbon">ราคาพิเศษ</span>
+        <img class="promo-img" src="images/A09.jpg" alt="ถ่ายภาพรับปริญญา">
+        <div class="promo-body"><span class="promo-type">รับปริญญา</span>
+            <h3 class="promo-title">แพ็กเกจถ่ายภาพรับปริญญา</h3>
+            <div class="old-price">ราคาปกติ:ชั่วโมงละ 1200 บาท </div>
+            <div class="promo-price price-placeholder">ราคาโปรโมชั่น: ชั่วโมงละ 900 บาท</div>
+            <p class="promo-desc mt-2">เก็บภาพความประทับใจในวันสำเร็จการศึกษา</p>
+            <ul class="promo-list">
+                <li>ถ่ายเดี่ยว / กลุ่ม: ได้หมด</li>
+                <li>จำนวนภาพ: ไม่จำกัด</li>
+                <li>ระยะเวลาส่งงาน: 3-5 วัน</li>
+            </ul><a class="btn-book ttps://line.me/ti/p/n0wiF5PuHR" href="https://line.me/ti/p/n0wiF5PuHR">สอบถาม / จองโปรโมชั่น</a>
+        </div>
+    </article>
+</div>
+<div class="col-md-6 col-lg-4 promo-item" data-category="prewedding">
+    <article class="promo-card">
+        <img class="promo-img" src="images/A03.jpg" alt="ถ่ายภาพพรีเวดดิ้ง">
+        <div class="promo-body">
+            <span class="promo-type">พรีเวดดิ้ง</span>
+            <h3 class="promo-title">แพ็กเกจถ่ายภาพพรีเวดดิ้ง</h3>
+            <div class="old-price">ราคาปกติ: ชั่วโมงละ 1000 บาท </div
+                ><div class="promo-price price-placeholder">ราคาโปรโมชั่น: ชั่วโมงละ 800 บาท</div>
+                <p class="promo-desc mt-2">บันทึกเรื่องราวความรักด้วยภาพถ่ายในสไตล์ที่คุณชอบ</p>
+                <ul class="promo-list">
+                
+                    <li>จำนวนภาพที่ได้รับ: ไม่จำกัด</li>
+                    <li>ระยะเวลาส่งงาน: 3-5 วัน</li>
+                </ul><a class="btn-book ttps://line.me/ti/p/n0wiF5PuHR" href="https://line.me/ti/p/n0wiF5PuHR">สอบถาม / จองโปรโมชั่น</a>
+            </div>
+        </article>
+    </div>
+<div class="col-md-6 col-lg-4 promo-item" data-category="wedding">
+    <article class="promo-card">
+        <img class="promo-img" src="images/A04.jpg" alt="ถ่ายภาพงานแต่ง">
+        <div class="promo-body">
+            <span class="promo-type">งานแต่ง</span>
+            <h3 class="promo-title">แพ็กเกจถ่ายภาพงานแต่ง</h3>
+            <div class="old-price">ราคาปกติ: ครึ่งวัน 3500 บาท</div>
+            <div class="promo-price price-placeholder">ราคาโปรโมชั่น: ครึ่งวัน 3000 บาท</div>
+            <p class="promo-desc mt-2">เก็บภาพบรรยากาศและช่วงเวลาสำคัญในวันพิเศษ</p>
+            <ul class="promo-list">
+                <li>ระยะเวลาถ่ายภาพ: 8.00 - 12.00</li>
+                <li>จำนวนภาพที่ได้รับ: ไม่จำกัด</li>
+                <li>ระยะเวลาส่งงาน: 3-7วัน</li>
+            </ul><a class="btn-book ttps://line.me/ti/p/n0wiF5PuHR" href="https://line.me/ti/p/n0wiF5PuHR">สอบถาม / จองโปรโมชั่น</a>
+        </div>
+    </article>
+</div>
+<div class="col-md-6 col-lg-4 promo-item" data-category="ordination">
+    <article class="promo-card">
+        <img class="promo-img" src="images/A28.jpg" alt="ถ่ายภาพงานบวช">
+        <div class="promo-body">
+            <span class="promo-type">งานบวช</span>
+            <h3 class="promo-title">แพ็กเกจถ่ายภาพงานบวช</h3>
+            <div class="old-price">ราคาปกติ: เต็มวัน 4500 บาท</div>
+            <div class="promo-price price-placeholder">ราคาโปรโมชั่น: เต็มวัน 3800 บาท</div>
+            <p class="promo-desc mt-2">บันทึกภาพพิธีและความทรงจำของครอบครัว</p>
+            <ul class="promo-list">
+                <li>ระยะเวลาถ่ายภาพ: 8.00 - 17.00</li>
+                <li>จำนวนภาพที่ได้รับ: ไม่จำกัด</li>
+                <li>ระยะเวลาส่งงาน: 4-7วัน</li>
+            </ul><a class="btn-book ttps://line.me/ti/p/n0wiF5PuHR" href="https://line.me/ti/p/n0wiF5PuHR">สอบถาม / จองโปรโมชั่น</a>
+        </div>
+    </article>
+</div>
+<div class="col-md-6 col-lg-4 promo-item" data-category="other">
+    <article class="promo-card">
+        <img class="promo-img" src="images/A02.jpg" alt="ถ่ายภาพกลุ่ม">
+        <div class="promo-body">
+            <span class="promo-type">ภาพกลุ่ม / อื่น ๆ</span>
+            <h3 class="promo-title">แพ็กเกจถ่ายภาพกลุ่ม</h3>
+            <div class="old-price">ราคาปกติ: ชั่วโมงละ 750 บาท </div>
+            <div class="promo-price price-placeholder">ราคาโปรโมชั่น: ชั่วโมงละ 550.บาท</div>
+            <p class="promo-desc mt-2">เหมาะสำหรับเพื่อน กลุ่มนักเรียน นักศึกษา และกิจกรรมต่าง ๆ</p>
+            <ul class="promo-list">
+                <li>จำนวนภาพ: ไม่จำกัด</li>
+                <li>จำนวนคน: ถ่ายได้ 4 คน</li>
+                <li>ระยะเวลาส่งงาน: 2-3 วัน </li>
+            </ul><a class="btn-book ttps://line.me/ti/p/n0wiF5PuHR" href="https://line.me/ti/p/n0wiF5PuHR">สอบถาม / จองโปรโมชั่น</a>
+        </div>
+    </article></div>
+</div>
+<p id="emptyMessage" class="text-center text-secondary py-4" hidden>ไม่พบโปรโมชั่นที่ค้นหา</p>
+<section class="contact-card mt-5"><h3>สนใจโปรโมชั่นไหน?</h3><p class="mb-3">สอบถามรายละเอียด ราคา วันว่าง และเงื่อนไขการจองกับช่างภาพได้โดยตรง</p><a class="btn-book mx-auto" style="max-width:300px" id="ttps://line.me/ti/p/n0wiF5PuHR" href="https://line.me/ti/p/n0wiF5PuHR">ติดต่อสอบถามทาง LINE →</a><small class="d-block text-secondary mt-3">ราคาและรายละเอียดอาจเปลี่ยนแปลง กรุณายืนยันก่อนจองทุกครั้ง</small></section>
+</main>
+<footer><h5 class="text-warning">📷 Jakkarin Photo</h5><p class="mb-1">ใส่ใจทุกรายละเอียดของงานลูกค้า</p><small>© Jakkarin Photo 2026</small></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// ใส่ลิงก์เพิ่มเพื่อน LINE ของคุณที่นี่ เช่น https://line.me/R/ti/p/@yourline
+const LINE_URL = '#';
+const searchInput=document.getElementById('search');
+const filterButtons=document.querySelectorAll('.filter-btn');
+let activeFilter='all';
+function filterPromos(){
+ const term=searchInput.value.trim().toLowerCase();let shown=0;
+ document.querySelectorAll('.promo-item').forEach(item=>{
+  const matchesCategory=activeFilter==='all'||item.dataset.category===activeFilter;
+  const matchesText=item.innerText.toLowerCase().includes(term);
+  item.hidden=!(matchesCategory&&matchesText);if(!item.hidden)shown++;
+ });
+ document.getElementById('emptyMessage').hidden=shown!==0;
+}
+searchInput.addEventListener('input',filterPromos);
+filterButtons.forEach(btn=>btn.addEventListener('click',()=>{filterButtons.forEach(b=>b.classList.remove('active'));btn.classList.add('active');activeFilter=btn.dataset.filter;filterPromos();}));
+function lineHref(){return LINE_URL==='#'?'#':LINE_URL;}
+document.querySelectorAll('.line-book').forEach(btn=>btn.href=lineHref());
+document.getElementById('mainLine').href=lineHref();
+if(LINE_URL==='#'){
+ document.querySelectorAll('.line-book,#mainLine').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();alert('กรุณาใส่ลิงก์ LINE ของคุณในตัวแปร LINE_URL ก่อนใช้งาน');}));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ผลงานถ่ายภาพ</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    font-family:'Mali',cursive;
+}
+
+body{
+
+    background:#f8f8f8;
+
+}
+
+/* Navbar */
+
+.navbar{
+
+background:#1f1f1f;
+
+}
+
+.navbar-brand{
+
+font-size:28px;
+
+font-weight:bold;
+
+color:#F9A602 !important;
+
+}
+
+.nav-link{
+
+color:white !important;
+
+font-size:18px;
+
+margin-left:15px;
+
+}
+
+.nav-link:hover{
+
+color:#F9A602 !important;
+
+}
+
+/* Hero */
+
+.hero{
+
+    background-image:
+        linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),
+        url("images/aok01.png");
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
+
+    height:500px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+    color:white;
+
+}
+
+.hero h1{
+
+font-size:60px;
+
+font-weight:bold;
+
+text-shadow:0 0 20px black;
+
+}
+
+.hero p{
+
+font-size:22px;
+
+}
+
+/* Search */
+
+.search-box{
+
+margin-top:-40px;
+
+position:relative;
+
+z-index:10;
+
+}
+
+.search-box input{
+
+height:60px;
+
+border-radius:50px;
+
+font-size:20px;
+
+padding-left:30px;
+
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+
+}
+
+/* Category */
+
+.category{
+
+text-align:center;
+
+padding:40px 0;
+
+}
+
+.category button{
+
+margin:8px;
+
+border-radius:50px;
+
+padding:10px 25px;
+
+font-size:18px;
+
+transition:.3s;
+
+}
+
+.category .active{
+
+background:#F9A602;
+
+color:black;
+
+border:none;
+
+}
+
+.category button:hover{
+
+background:#F9A602;
+
+color:black;
+
+}
+
+/* Card */
+
+.food-card{
+
+transition:.35s;
+
+border:none;
+
+border-radius:18px;
+
+overflow:hidden;
+
+box-shadow:0 5px 20px rgba(0,0,0,.12);
+
+}
+
+.food-card:hover{
+
+transform:translateY(-10px);
+
+box-shadow:0 15px 35px rgba(0,0,0,.25);
+
+}
+/* รูปภาพปรับขนาดตามต้นฉบับ */
+.food-card img{
+    width:100%;
+    height:auto;
+    object-fit:contain;
+    display:block;
+    transition:.4s;
+}
+
+.food-card:hover img{
+
+transform:scale(1.08);
+
+}
+
+.food-card h5{
+
+font-size:24px;
+
+font-weight:bold;
+
+}
+
+.price{
+
+color:#F9A602;
+
+font-size:30px;
+
+font-weight:bold;
+
+}
+
+.btn-order{
+
+background:#F9A602;
+
+border:none;
+
+width:100%;
+
+font-size:20px;
+
+border-radius:40px;
+
+padding:12px;
+
+transition:.3s;
+
+}
+
+.btn-order:hover{
+
+background:#d98c00;
+
+transform:scale(1.04);
+
+}
+
+.badge-hot{
+
+position:absolute;
+
+top:15px;
+
+left:15px;
+
+background:red;
+
+font-size:15px;
+
+}
+
+/* Footer */
+
+footer{
+
+background:#1f1f1f;
+
+color:white;
+
+text-align:center;
+
+padding:30px;
+
+margin-top:80px;
+
+}
+
+.success-overlay{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.45);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    visibility:hidden;
+    transition:.3s;
+    z-index:99999;
+}
+
+.success-overlay.show{
+    opacity:1;
+    visibility:visible;
+}
+
+.success-circle{
+    width:220px;
+    height:220px;
+    background:#38d64a;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-size:120px;
+    transform:scale(.4);
+    transition:.3s;
+}
+
+.success-overlay.show .success-circle{
+    transform:scale(1);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav class="navbar navbar-expand-lg">
+
+<div class="container">
+
+<a class="navbar-brand" href="index.html">
+
+📷 Jakkarin Photo
+
+</a>
+
+<button class="navbar-toggler"
+data-bs-toggle="collapse"
+data-bs-target="#menu">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div class="collapse navbar-collapse"
+id="menu">
+
+<ul class="navbar-nav ms-auto"></ul>
+
+
+<li class="nav-item">
+
+<a class="nav-link" href="../index.html">หน้าแรก</a>
+
+</li>
+
+<li class="nav-item">
+
+
+
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</nav>
+
+<!-- Hero -->
+
+<section class="hero">
+
+<div class="container">
+
+<h1>
+
+ผลงานถ่ายภาพ
+
+</h1>
+
+<p>
+
+ใส่ใจทุกรายละเอียด ของงานลูกค้า
+
+</p>
+
+</div>
+
+</section>
+
+<!-- Search -->
+
+<div class="container search-box">
+
+<input
+
+type="text"
+
+class="form-control"
+
+placeholder="🔍 ค้นหารูปแบบงาน..."
+
+id="search">
+
+</div>
+
+<!-- Category -->
+
+<!-- Menu -->
+
+<div class="container">
+
+<div class="row" id="menu-list">
+    <!-- เมนูที่ 1 -->
+<div class="col-lg-3 col-md-4 col-sm-6 mb-4 menu-item"
+data-category=โปรไฟล์">
+    <div class="card food-card position-relative">
+        <span class="badge badge-hot">แนะนำ</span>
+        <img src="images/A01.jpg" class="card-img-top">
+        <div class="card-body text-center">
+            <h5>โปรไฟล์ชุดนักศึกษา</h5>
+            <div class="price">น้องเค้ก</div>
+                       <a href="https://drive.google.com/drive/folders/1nbpOO9SE8d71rB0w0Lt395q06CiKiXXE?usp=drive_link"
+               class="btn btn-warning">
+                ดูเพิ่มเติม...
+            </a>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="col-lg-3 col-md-4 col-sm-6 mb-4 menu-item"
+data-category="พรีเวดดิ้ง">
+    <div class="card food-card position-relative">
+       
+        <img src="images/A03.jpg" class="card-img-top">
+        <div class="card-body text-center">
+            <h5>พรีเวดดิ้ง</h5>
+            <div class="price">บึงทุ่งสร้าง ขอนแก่น</div>
+                       <a href="https://drive.google.com/drive/folders/1g-0inRe4mFko3n6TTa2bQ0Vh0QizMZz_?usp=drive_link"
+               class="btn btn-warning">
+                ดูเพิ่มเติม...
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-3 col-md-4 col-sm-6 mb-4 menu-item"
+data-category="งานแต่ง">
+    <div class="card food-card position-relative">
+       
+        <img src="images/A04.jpg" class="card-img-top">
+        <div class="card-body text-center">
+            <h5>งานแต่ง</h5>
+            <div class="price"> อ.กุดรัง มหาสารคาม</div>
+                       <a href="https://drive.google.com/drive/folders/1mF1sj-ZxLOc6rH4Ox_3FJhdWu8d3gSlf?usp=drive_link"
+               class="btn btn-warning">
+                ดูเพิ่มเติม...
+            </a>
+        </div>
+    </div>
+</div>
+
+
+<div class="col-lg-3 col-md-4 col-sm-6 mb-4 menu-item"
+data-category="งานบวช">
+    <div class="card food-card position-relative">
+       
+        <img src="images/A05.jpg" class="card-img-top">
+        <div class="card-body text-center">
+            <h5>งานบวช</h5>
+            <div class="price">งานบวช โกสุมพิสัย มหาสารคาม</div>
+                       <a href="https://drive.google.com/drive/folders/1HOpgf6K1a1OaEUrn9vF_S9skm6Py8fvk?usp=drive_link"
+               class="btn btn-warning">
+                ดูเพิ่มเติม...
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-3 col-md-4 col-sm-6 mb-4 menu-item"
+data-category=โปรไฟล์">
+    <div class="card food-card position-relative">
+        <span class="badge badge-hot">แนะนำ</span>
+        <img src="images/A06.jpg" class="card-img-top">
+        <div class="card-body text-center">
+            <h5>โปรไฟล์นักศึกษา</h5>
+            <div class="price"> น้องชมพู่</div>
+                       <a href="https://drive.google.com/drive/folders/1PkcG5El6s3nqfqA0xwrEAvdTamsjM22d?usp=drive_link"
+               class="btn btn-warning">
+                ดูเพิ่มเติม...
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-3 col-md-4 col-sm-6 mb-4 menu-item"
+data-category=รับปริญญา">
+    <div class="card food-card position-relative">
+
+        <img src="images/A07.jpg" class="card-img-top">
+        <div class="card-body text-center">
+            <h5>รับปริญญา</h5>
+            <div class="price">  ราชภัฏ มรม. ปี 69</div>
+                       <a href="https://drive.google.com/drive/folders/1qa8JMGNGb70x7Yon0_D3sRic4f9VopSk?usp=drive_link"
+               class="btn btn-warning">
+                ดูเพิ่มเติม...
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-3 col-md-4 col-sm-6 mb-4 menu-item"
+data-category=รับปริญญา">
+    <div class="card food-card position-relative">
+
+        <img src="images/A08.jpg" class="card-img-top">
+        <div class="card-body text-center">
+            <h5>รับปริญญา</h5>
+            <div class="price">  ราชภัฏ มรม. ปี 69</div>
+                       <a href="https://drive.google.com/drive/folders/1nfRdfRmbUDlb_SMLL06iIWXg6QijwPNg?usp=drive_link"
+               class="btn btn-warning">
+                ดูเพิ่มเติม...
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-3 col-md-4 col-sm-6 mb-4 menu-item"
+data-category=รับปริญญา">
+    <div class="card food-card position-relative">
+
+        <img src="images/A09.jpg" class="card-img-top">
+        <div class="card-body text-center">
+            <h5>รับปริญญา</h5>
+            <div class="price">  ราชภัฏ มรม. ปี 69</div>
+                       <a href="https://drive.google.com/drive/folders/1fA0f5cFxhpzSRR9jHdlXORV-fkG6_3TZ?usp=drive_link"
+               class="btn btn-warning">
+                ดูเพิ่มเติม...
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-3 col-md-4 col-sm-6 mb-4 menu-item"
+data-category=นอกรอบ">
+    <div class="card food-card position-relative">
+<span class="badge badge-hot">แนะนำ</span>
+        <img src="images/A10.jpg" class="card-img-top">
+        
+        <div class="card-body text-center">
+            <h5>นอกรอบ</h5>
+            <div class="price">  ราชภัฏ มรม.ปี 69 </div>
+                       <a href="https://drive.google.com/drive/folders/175naJgXUgYqIWXjh8R7Besp71h2ZP6de?usp=drive_link"
+               class="btn btn-warning">
+                ดูเพิ่มเติม...
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-3 col-md-4 col-sm-6 mb-4 menu-item"
+data-category=นอกรอบ">
+    <div class="card food-card position-relative">
+<span class="badge badge-hot">แนะนำ</span>
+        <img src="images/A11.jpg" class="card-img-top">
+        <div class="card-body text-center">
+            <h5>นอกรอบ</h5>
+            <div class="price">  ราชภัฏ มรม.ปี 69 </div>
+                       <a href="https://drive.google.com/drive/folders/1iP8r1eLQ8r-rugpPZrdzEugYDMuYUsH0?usp=drive_link"
+               class="btn btn-warning">
+                ดูเพิ่มเติม...
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-3 col-md-4 col-sm-6 mb-4 menu-item"
+data-category=โปรไฟล์">
+    <div class="card food-card position-relative">
+
+        <img src="images/A12.jpg" class="card-img-top">
+        <div class="card-body text-center">
+            <h5>โปรไฟล์</h5>
+            <div class="price"> กลุ่มนักศึกษา มมส. </div>
+                       <a href="https://drive.google.com/drive/folders/1sgx_nRpZrrJk9tm_2FhtQzIxt39sBGZU?usp=drive_link"
+               class="btn btn-warning">
+                ดูเพิ่มเติม...
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-3 col-md-4 col-sm-6 mb-4 menu-item"
+data-category=โปรไฟล์">
+    <div class="card food-card position-relative">
+
+        <img src="images/A13.jpg" class="card-img-top">
+        <div class="card-body text-center">
+            <h5>โปรไฟล์</h5>
+            <div class="price"> คาเฟ่ มหาสารคาม </div>
+                       <a href="https://drive.google.com/drive/folders/1sRENQgOmGHBqRuaJqEiFRsCV-HQ2qsVl?usp=drive_link"
+               class="btn btn-warning">
+                ดูเพิ่มเติม...
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-3 col-md-4 col-sm-6 mb-4 menu-item"
+data-category=โปรไฟล์">
+    <div class="card food-card position-relative">
+
+        <img src="images/A14.jpg" class="card-img-top">
+        <div class="card-body text-center">
+            <h5>โปรไฟล์</h5>
+            <div class="price"> วันเกิดผับ มหาสารคาม </div>
+                       <a href="https://drive.google.com/drive/folders/1o7zTL8jZnHqdNT7DyM3yVQ0iWZy_vhCK?usp=drive_link"
+               class="btn btn-warning">
+                ดูเพิ่มเติม...
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-3 col-md-4 col-sm-6 mb-4 menu-item"
+data-category=โปรไฟล์">
+    <div class="card food-card position-relative">
+<span class="badge badge-hot">แนะนำ</span>
+        <img src="images/A15.jpg" class="card-img-top">
+        <div class="card-body text-center">
+            <h5>โปรไฟล์</h5>
+            <div class="price"> พอร์ต นักเรียน น้องเค้ก</div>
+                       <a href="https://drive.google.com/drive/folders/1QEw0mgy8xNMDP91_FBtnwKC5MpHeV2gq?usp=drive_link"
+               class="btn btn-warning">
+                ดูเพิ่มเติม...
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-3 col-md-4 col-sm-6 mb-4 menu-item"
+data-category=โปรไฟล์">
+    <div class="card food-card position-relative">
+
+        <img src="images/A16.jpg" class="card-img-top">
+        <div class="card-body text-center">
+            <h5>โปรไฟล์</h5>
+            <div class="price"> พอร์ต นักเรียน </div>
+                       <a href="https://drive.google.com/drive/folders/1X0BoEPj0eD1LqreWkllt7rNa2TeQ82Om?usp=drive_link"
+               class="btn btn-warning">
+                ดูเพิ่มเติม...
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-3 col-md-4 col-sm-6 mb-4 menu-item"
+data-category=รับปริญญา">
+    <div class="card food-card position-relative">
+
+        <img src="images/A17.jpg" class="card-img-top">
+        <div class="card-body text-center">
+            <h5>รับปริญญา</h5>
+            <div class="price"> ม.เกษร สารคาม</div>
+                       <a href="https://drive.google.com/drive/folders/10hD5QWtPBwyM2MucHFElQs_1JhcCv-o4?usp=drive_link"
+               class="btn btn-warning">
+                ดูเพิ่มเติม...
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-3 col-md-4 col-sm-6 mb-4 menu-item"
+data-category=โปรไฟล์">
+    <div class="card food-card position-relative">
+<span class="badge badge-hot">แนะนำ</span>
+        <img src="images/A19.jpg" class="card-img-top">
+        <div class="card-body text-center">
+            <h5>โปรไฟล์</h5>
+            <div class="price"> พอร์ต นักเรียน นาเชือกพิท</div>
+                       <a href="https://drive.google.com/drive/folders/1pJmRh9ClwJIRQDOuPmzu7AI3UHy8hH4y?usp=drive_link"
+               class="btn btn-warning">
+                ดูเพิ่มเติม...
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-3 col-md-4 col-sm-6 mb-4 menu-item"
+data-category=โปรไฟล์">
+    <div class="card food-card position-relative">
+
+        <img src="images/A20.jpg" class="card-img-top">
+        <div class="card-body text-center">
+            <h5>โปรไฟล์</h5>
+            <div class="price"> พอร์ต นักเรียน นาเชือกพิท</div>
+                       <a href="https://drive.google.com/drive/folders/15dVFisKy7G3Z8L2huoP61r9u8h523mA0?usp=drive_link"
+               class="btn btn-warning">
+                ดูเพิ่มเติม...
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-3 col-md-4 col-sm-6 mb-4 menu-item"
+data-category=โปรไฟล์">
+    <div class="card food-card position-relative">
+
+        <img src="images/A21.jpg" class="card-img-top">
+        <div class="card-body text-center">
+            <h5>โปรไฟล์</h5>
+            <div class="price"> นักศึกษา มมส.</div>
+                       <a href="https://drive.google.com/drive/folders/1EvYmc241SkQGjO1WZuMiar7PbYnV_zHU?usp=drive_link"
+               class="btn btn-warning">
+                ดูเพิ่มเติม...
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-3 col-md-4 col-sm-6 mb-4 menu-item"
+data-category=โปรไฟล์">
+    <div class="card food-card position-relative">
+<span class="badge badge-hot">แนะนำ</span>
+        <img src="images/A22.jpg" class="card-img-top">
+        <div class="card-body text-center">
+            <h5>โปรไฟล์</h5>
+            <div class="price"> นักศึกษา มรม.</div>
+                       <a href="https://drive.google.com/drive/folders/1rKaZ9Bd7nLB8mr7DmDrOqbASP9H0jiiK?usp=drive_link"
+               class="btn btn-warning">
+                ดูเพิ่มเติม...
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-3 col-md-4 col-sm-6 mb-4 menu-item"
+data-category=โปรไฟล์">
+    <div class="card food-card position-relative">
+
+        <img src="images/A23.jpg" class="card-img-top">
+        <div class="card-body text-center">
+            <h5>โปรไฟล์</h5>
+            <div class="price"> รูปคู่ </div>
+                       <a href="https://drive.google.com/drive/folders/1_cAPecgPzbgvRIvKI0rKa9NRuLUSdXyX?usp=drive_link"
+               class="btn btn-warning">
+                ดูเพิ่มเติม...
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-3 col-md-4 col-sm-6 mb-4 menu-item"
+data-category=งานแต่ง">
+    <div class="card food-card position-relative">
+
+        <img src="images/A24.jpg" class="card-img-top">
+        <div class="card-body text-center">
+            <h5>งานแต่ง</h5>
+            <div class="price"> อำเภอบรบือ </div>
+                       <a href="https://drive.google.com/drive/folders/1dq-jcTFxv11I_LkEDlrPFkJo-xv5sin0?usp=drive_link"
+               class="btn btn-warning">
+                ดูเพิ่มเติม...
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-3 col-md-4 col-sm-6 mb-4 menu-item"
+data-category=โปรไฟล์">
+    <div class="card food-card position-relative">
+
+        <img src="images/A25.jpg" class="card-img-top">
+        <div class="card-body text-center">
+            <h5>โปรไฟล์</h5>
+            <div class="price"> นักศึกษา มมส.</div>
+                       <a href="https://drive.google.com/drive/folders/1dA8Ztz4dH6Ac8K4i18Olh9b3mdhL8JzK?usp=drive_link"
+               class="btn btn-warning">
+                ดูเพิ่มเติม...
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-3 col-md-4 col-sm-6 mb-4 menu-item"
+data-category=นอกรอบ">
+    <div class="card food-card position-relative">
+
+        <img src="images/A26.jpg" class="card-img-top">
+        <div class="card-body text-center">
+            <h5>นอกรอบ</h5>
+            <div class="price">  ม.กีฬา สารคาม </div>
+                       <a href="https://drive.google.com/drive/folders/16SmcoyyvrQwy7imjfl41XCntsDym5_3B?usp=drive_link"
+               class="btn btn-warning">
+                ดูเพิ่มเติม...
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-3 col-md-4 col-sm-6 mb-4 menu-item"
+data-category=โปรไฟล์">
+    <div class="card food-card position-relative">
+
+        <img src="images/A27.jpg" class="card-img-top">
+        <div class="card-body text-center">
+            <h5>พอร์ต </h5>
+            <div class="price">นักเรียน กันทรวิชัย</div>
+                       <a href="https://drive.google.com/drive/folders/12CqpdN0nti4qbfIo_FAsFwR4IhhVpgMj?usp=drive_link"
+               class="btn btn-warning">
+                ดูเพิ่มเติม...
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-3 col-md-4 col-sm-6 mb-4 menu-item"
+data-category="โปรไฟล์">
+    <div class="card food-card position-relative">
+       
+        <img src="images/A02.jpg" class="card-img-top">
+        <div class="card-body text-center">
+            <h5>โปรไฟล์ กลุ่มนักเรียน</h5>
+            <div class="price">บึงทุ่งสร้าง ขอนแก่น</div>
+                       <a href="https://drive.google.com/drive/folders/1F47-lHo4HN6bslbIcNxyULy19xLw-sJ1?usp=drive_link"
+               class="btn btn-warning">
+                ดูเพิ่มเติม...
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-3 col-md-4 col-sm-6 mb-4 menu-item"
+data-category=งานบวช">
+    <div class="card food-card position-relative">
+
+        <img src="images/A28.jpg" class="card-img-top">
+        <div class="card-body text-center">
+            <h5>งานบวช</h5>
+            <div class="price"> ขอนแก่น</div>
+                       <a href="https://drive.google.com/drive/folders/1lazZTRNUm-wfcDWSHAvnwvdapGrALFeC?usp=sharing"
+               class="btn btn-warning">
+                ดูเพิ่มเติม...
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-3 col-md-4 col-sm-6 mb-4 menu-item"
+data-category=โปรไฟล์">
+    <div class="card food-card position-relative">
+
+        <img src="images/A29.jpg" class="card-img-top">
+        <div class="card-body text-center">
+            <h5>โปรไฟล์</h5>
+            <div class="price">น้องสมายร์</div>
+                       <a href="https://drive.google.com/drive/folders/11MvrIFLSSQjDaJctBBjXXfqTGVk02ive?usp=drive_link"
+               class="btn btn-warning">
+                ดูเพิ่มเติม...
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <h4 class="mb-3">📷 Jakkarin Photo</h4>
+        <p>เป็นกันเอง • น่ารัก • ส่งงานไว</p>
+
+        <div class="my-3">
+            <a href="#" class="text-warning me-3 fs-4"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="text-warning me-3 fs-4"><i class="bi bi-line"></i></a>
+            <a href="#" class="text-warning me-3 fs-4"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="text-warning fs-4"><i class="bi bi-telephone-fill"></i></a>
+        </div>
+
+        <hr>
+
+        <p class="mb-0">
+           📷 Jakkarin Photo 2026
+        </p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+//==========================
+// ค้นหาเมนู
+//==========================
+
+const search=document.getElementById("search");
+
+search.addEventListener("keyup",function(){
+
+let value=this.value.toLowerCase();
+
+let cards=document.querySelectorAll(".food-card");
+
+cards.forEach(function(card){
+
+let text=card.innerText.toLowerCase();
+
+card.parentElement.style.display=text.includes(value)
+? "block"
+: "none";
+
+});
+
+});
+
+//==========================
+// Scroll Top
+//==========================
+
+const topBtn=document.getElementById("topBtn");
+
+window.addEventListener("scroll",function(){
+
+if(window.scrollY>300){
+
+topBtn.style.display="block";
+
+}else{
+
+topBtn.style.display="none";
+
+}
+
+});
+
+topBtn.onclick=function(){
+
+window.scrollTo({
+
+top:0,
+
+behavior:"smooth"
+
+});
+
+};
+
+//==========================
+// Hover Effect
+//==========================
+
+document.querySelectorAll(".food-card").forEach(function(card){
+
+card.addEventListener("mouseenter",function(){
+
+card.style.transform="translateY(-12px)";
+
+});
+
+card.addEventListener("mouseleave",function(){
+
+card.style.transform="translateY(0px)";
+
+});
+
+});
+
+//==========================
+// Category Button
+//==========================
+
+let buttons=document.querySelectorAll(".category button");
+
+buttons.forEach(function(btn){
+
+btn.addEventListener("click",function(){
+
+buttons.forEach(function(b){
+
+b.classList.remove("active");
+
+});
+
+this.classList.add("active");
+
+});
+
+});
+
+//==========================
+// ปุ่มสั่งอาหาร
+//==========================
+
+document.querySelectorAll(".btn-order").forEach(function(btn){
+
+btn.onclick=function(){
+
+let menu=this.parentElement.querySelector("h5").innerText;
+
+alert("✅ เพิ่ม '"+menu+"' ลงในรายการเรียบร้อย");
+
+};
+
+});
+
+//==========================
+// Animation ตอนเลื่อน
+//==========================
+
+const observer=new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.style.opacity="1";
+
+entry.target.style.transform="translateY(0px)";
+
+}
+
+});
+
+});
+
+document.querySelectorAll(".food-card").forEach(card=>{
+
+card.style.opacity="0";
+
+card.style.transform="translateY(40px)";
+
+card.style.transition=".6s";
+
+observer.observe(card);
+
+});
+
+</script>
+
+<div id="successOverlay" class="success-overlay">
+
+    <div class="success-circle">
+        ✓
+    </div>
+
+</div>
+
+<script>
+
+function showSuccess(){
+
+    const success = document.getElementById("successOverlay");
+
+    success.classList.add("show");
+
+    setTimeout(function(){
+
+        success.classList.remove("show");
+
+    },1000);
+
+}
+
+
+
+function showSuccess(){
+
+    const success=document.getElementById("successOverlay");
+
+    success.classList.add("show");
+
+    setTimeout(function(){
+
+        success.classList.remove("show");
+
+    },1000);
+
+}
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function addCart(name,price){
+
+    cart.push({
+        name:name,
+        price:price
+    });
+
+    localStorage.setItem("cart",JSON.stringify(cart));
+
+    showSuccess();
+
+}
+
+</script>
+
+</body>
+</html>
+</html>

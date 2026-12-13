@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ตารางคิวงาน | Jakkarin Photo</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#f9a602;--ink:#202020;--green:#198754;--red:#dc3545;--muted:#6c757d}
+*{font-family:'Mali',cursive}body{background:#f5f6f8;color:#252525}.navbar{background:#1f1f1f}.navbar-brand{font-size:25px;font-weight:700;color:var(--gold)!important}.nav-link{color:#fff!important}.nav-link:hover{color:var(--gold)!important}
+.hero{background:linear-gradient(120deg,rgba(0,0,0,.82),rgba(0,0,0,.48)),url('images/aok01.png') center/cover;min-height:270px;display:flex;align-items:center;color:#fff;text-align:center}.hero h1{font-size:clamp(32px,5vw,52px);font-weight:700}.hero p{font-size:18px;margin:8px 0 0}.main-wrap{max-width:1100px;margin:-35px auto 0;position:relative;padding:0 15px}.calendar-card,.info-card{background:#fff;border:0;border-radius:20px;box-shadow:0 8px 30px rgba(0,0,0,.09)}.calendar-card{padding:clamp(16px,3vw,30px)}.month-title{font-size:clamp(23px,4vw,30px);font-weight:700}.btn-gold{background:var(--gold);border:0;color:#171717;font-weight:600}.btn-gold:hover{background:#dfa000;color:#111}.month-nav{width:42px;height:42px;border-radius:50%;border:1px solid #ddd;background:#fff;font-size:20px}.month-nav:hover{background:#fff4d9;border-color:var(--gold)}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.weekday{text-align:center;font-weight:700;color:#656565;padding:10px 0;font-size:14px}.day{min-height:100px;border:1px solid #e8e8e8;border-radius:12px;padding:9px;background:#fff;position:relative;transition:.15s}.day.empty{background:transparent;border:0}.day.available{background:#effaf3;border-color:#d2efdc}.day.booked{background:#fff0f0;border-color:#f4cccc}.day.today{outline:2px solid var(--gold);outline-offset:1px}.day-num{font-weight:700;font-size:16px}.day-status{display:block;margin-top:10px;font-size:12px;font-weight:600;line-height:1.35}.available .day-status{color:#147642}.booked .day-status{color:#c12d3b}.day-note{font-size:11px;color:#666;display:block;margin-top:4px;overflow-wrap:anywhere}.legend{display:flex;flex-wrap:wrap;gap:15px;font-size:13px}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}.dot-green{background:#2ca45d}.dot-red{background:#dc5260}.dot-gold{background:var(--gold)}.summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.summary-box{padding:16px;border-radius:14px;background:#f7f8fa}.summary-box strong{display:block;font-size:25px}.summary-box small{color:#666}.info-card{padding:22px;height:100%}.contact-link{color:#171717;text-decoration:none;font-weight:600}.contact-link:hover{color:#b87900}footer{background:#1f1f1f;color:#fff;text-align:center;padding:28px;margin-top:65px}
+@media(max-width:650px){.hero{min-height:220px}.calendar-grid{gap:4px}.weekday{font-size:11px;padding:6px 0}.day{min-height:76px;padding:5px;border-radius:8px}.day-num{font-size:13px}.day-status{font-size:10px;margin-top:7px}.day-note{font-size:9px}.legend{gap:9px;font-size:11px}.summary-box{padding:12px}.summary-box strong{font-size:21px}}
+@media(max-width:390px){.day{min-height:66px;padding:4px}.day-status{font-size:9px}.calendar-grid{gap:3px}}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark"><div class="container">
+<a class="navbar-brand" href="index.html">📷 Jakkarin Photo</a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="เปิดเมนู"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="navMenu"><ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="../index.html">หน้าแรก</a></li><li class="nav-item"><a class="nav-link" href="menu.html">ผลงานถ่ายภาพ</a></li><li class="nav-item"><a class="nav-link active" href="#calendar">ตารางคิวงาน</a></li></ul></div>
+</div></nav>
+<section class="hero"><div class="container"><h1>ตารางคิวงานช่างภาพ</h1><p>ตรวจสอบวันว่างก่อนจองคิวถ่ายภาพกับ Jakkarin Photo</p></div></section>
+<main class="main-wrap" id="calendar">
+<div class="calendar-card">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+<div><div class="month-title" id="monthTitle">กำลังโหลดปฏิทิน...</div><div class="text-secondary small">เลือกดูวันว่างและวันติดงานของช่างภาพ</div></div>
+<div class="d-flex gap-2 align-items-center"><button class="month-nav" id="prevMonth" aria-label="เดือนก่อน">‹</button><button class="btn btn-outline-secondary rounded-pill" id="todayBtn">วันนี้</button><button class="month-nav" id="nextMonth" aria-label="เดือนถัดไป">›</button></div>
+</div>
+<div class="legend mb-3"><span><i class="dot dot-green"></i>ว่าง รับจองได้</span><span><i class="dot dot-red"></i>ติดงาน / จองแล้ว</span><span><i class="dot dot-gold"></i>วันนี้</span></div>
+<div class="calendar-grid" id="weekdays"><div class="weekday">อา.</div><div class="weekday">จ.</div><div class="weekday">อ.</div><div class="weekday">พ.</div><div class="weekday">พฤ.</div><div class="weekday">ศ.</div><div class="weekday">ส.</div></div>
+<div class="calendar-grid" id="calendarDays" aria-live="polite"></div>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-4"><small class="text-secondary">* สถานะคิวอาจมีการเปลี่ยนแปลง กรุณาทักแชทเพื่อยืนยันก่อนโอนมัดจำ</small><button class="btn btn-gold rounded-pill px-4" id="contactBtn">สอบถาม / จองคิว</button></div>
+</div>
+<div class="row g-3 mt-3 mb-4">
+<div class="col-md-6"><div class="info-card"><h5 class="fw-bold">📅 สรุปคิวเดือนนี้</h5><div class="summary mt-3"><div class="summary-box"><strong class="text-success" id="availableCount">0</strong><small>วันที่ว่าง</small></div><div class="summary-box"><strong class="text-danger" id="bookedCount">0</strong><small>วันที่ติดงาน</small></div></div></div></div>
+<div class="col-md-6"><div class="info-card"><h5 class="fw-bold">📸 สนใจจองช่างภาพ</h5><p class="text-secondary mb-3">แจ้งวันที่ สถานที่ และประเภทงาน เพื่อให้ช่างภาพตรวจสอบคิวและยืนยันการจอง</p><a class="contact-link" id="lineLink" href="#" target="_blank" rel="noopener">ติดต่อสอบถามทาง LINE →</a><div class="small text-secondary mt-2">อย่าลืมยืนยันสถานะคิวกับช่างภาพอีกครั้ง</div></div></div>
+</div>
+<div class="text-center mb-4"><button class="btn btn-outline-dark btn-sm rounded-pill" id="adminToggle">เปิดโหมดจัดการคิว</button><div class="small text-secondary mt-2" id="adminHint">สำหรับเจ้าของเว็บไซต์: เปิดโหมดจัดการเพื่อเปลี่ยนสถานะวันว่าง / วันติดงาน</div></div>
+</main>
+<footer><h5 class="text-warning">📷 Jakkarin Photo</h5><p class="mb-1">ใส่ใจทุกรายละเอียดของงานลูกค้า</p><small>© Jakkarin Photo 2026</small></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// ตั้งค่าช่องทางติดต่อได้ที่นี่
+const LINE_URL = 'https://line.me/ti/p/n0wiF5PuHR'; // ใส่ลิงก์ LINE ของช่างภาพ เช่น https://line.me/R/ti/p/@yourline
+const STORAGE_KEY = 'jakkarinPhotoBookings';
+let current = new Date(); current = new Date(current.getFullYear(), current.getMonth(), 1);
+let bookings = {};
+try { bookings = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; } catch(e) { bookings = {}; }
+let adminMode = false;
+const thaiMonths = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const pad = n => String(n).padStart(2,'0');
+const keyOf = (y,m,d) => `${y}-${pad(m+1)}-${pad(d)}`;
+function renderCalendar(){
+ const y=current.getFullYear(), m=current.getMonth();
+ document.getElementById('monthTitle').textContent = `${thaiMonths[m]} ${y+543}`;
+ const firstDay = new Date(y,m,1).getDay();
+ const daysInMonth = new Date(y,m+1,0).getDate();
+ const today = new Date(); const todayKey=keyOf(today.getFullYear(),today.getMonth(),today.getDate());
+ const grid=document.getElementById('calendarDays'); grid.innerHTML='';
+ for(let i=0;i<firstDay;i++){const blank=document.createElement('div');blank.className='day empty';grid.appendChild(blank);}
+ let available=0, booked=0;
+ for(let d=1;d<=daysInMonth;d++){
+  const key=keyOf(y,m,d), info=bookings[key], isBooked=!!info;
+  if(isBooked) booked++; else available++;
+  const cell=document.createElement('div'); cell.className=`day ${isBooked?'booked':'available'} ${key===todayKey?'today':''}`;
+  const num=document.createElement('div');num.className='day-num';num.textContent=d;cell.appendChild(num);
+  const status=document.createElement('span');status.className='day-status';status.textContent=isBooked?'● ติดงาน':'● ว่าง';cell.appendChild(status);
+  if(isBooked && info.note){const note=document.createElement('span');note.className='day-note';note.textContent=info.note;cell.appendChild(note);}
+  if(adminMode){cell.style.cursor='pointer';cell.title='คลิกเพื่อเปลี่ยนสถานะคิว';cell.addEventListener('click',()=>toggleBooking(key));}
+  grid.appendChild(cell);
+ }
+ document.getElementById('availableCount').textContent=available;
+ document.getElementById('bookedCount').textContent=booked;
+}
+function toggleBooking(key){
+ if(bookings[key]){if(confirm(`ต้องการเปลี่ยนวันที่ ${key} ให้กลับมาว่างใช่หรือไม่?`)) delete bookings[key];}
+ else {const note=prompt('วันที่นี้มีงานอะไร? (ไม่ระบุก็ได้)','ติดงานถ่ายภาพ');if(note===null)return;bookings[key]={note:note.trim()};}
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(bookings));renderCalendar();
+}
+document.getElementById('prevMonth').addEventListener('click',()=>{current.setMonth(current.getMonth()-1);renderCalendar();});
+document.getElementById('nextMonth').addEventListener('click',()=>{current.setMonth(current.getMonth()+1);renderCalendar();});
+document.getElementById('todayBtn').addEventListener('click',()=>{const t=new Date();current=new Date(t.getFullYear(),t.getMonth(),1);renderCalendar();});
+document.getElementById('adminToggle').addEventListener('click',()=>{adminMode=!adminMode;document.getElementById('adminToggle').textContent=adminMode?'ปิดโหมดจัดการคิว':'เปิดโหมดจัดการคิว';document.getElementById('adminHint').textContent=adminMode?'โหมดจัดการเปิดอยู่: คลิกวันที่ในปฏิทินเพื่อสลับสถานะว่าง / ติดงาน':'สำหรับเจ้าของเว็บไซต์: เปิดโหมดจัดการเพื่อเปลี่ยนสถานะวันว่าง / วันติดงาน';renderCalendar();});
+document.getElementById('contactBtn').addEventListener('click',()=>{if(LINE_URL!=='#')window.open(LINE_URL,'_blank','noopener');else alert('กรุณาตั้งค่าลิงก์ LINE ในตัวแปร LINE_URL ภายในไฟล์ HTML ก่อนใช้งาน');});
+document.getElementById('lineLink').href=LINE_URL;
+renderCalendar();
+</script>
+</body>
+</html>
